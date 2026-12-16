@@ -155,7 +155,7 @@
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--text);
-      width: 145px;
+      width: 155px;
     }
 
     .header-location input:focus {
@@ -344,8 +344,10 @@
 
     .quick-nav-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
+      max-width: 820px;
+      margin: 0 auto;
     }
 
     .quick-card {
@@ -405,18 +407,6 @@
       border-radius: 22px;
       padding: 28px;
       box-shadow: var(--shadow-sm);
-    }
-
-    .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: var(--pink-soft);
-      color: var(--pink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
     }
 
     .card h3 {
@@ -915,37 +905,6 @@
       opacity: 1;
     }
 
-    /* Live Sync Status Pill */
-    .sync-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .sync-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #F59E0B;
-      flex-shrink: 0;
-    }
-
-    .sync-dot.online {
-      background: #10B981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-    }
-
-    .sync-dot.offline {
-      background: #EF4444;
-    }
-
     @media (max-width: 820px) {
       .header-location {
         width: 100%;
@@ -988,20 +947,12 @@
 
       <nav class="nav-menu" aria-label="Primary Page Navigation">
         <button type="button" class="nav-link active" data-nav="home">Home</button>
-        <button type="button" class="nav-link" data-nav="about">About Us</button>
         <button type="button" class="nav-link" data-nav="donors">For Donors</button>
         <button type="button" class="nav-link" data-nav="receivers">For Receivers</button>
         <button type="button" class="nav-link" data-nav="board">Community Board</button>
         <button type="button" class="nav-link" data-nav="how">How It Works</button>
       </nav>
 
-      <!-- Quick Location Selector + Near Me GPS -->
-      <div class="header-location" aria-label="Neighborhood Location Filter">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EC4899" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-          <circle cx="12" cy="10" r="3"></circle>
-        </svg>
-        <select id="header-area-select" aria-label="Select your neighborhood">
       <!-- Quick Location Input + Near Me GPS -->
       <div class="header-location" aria-label="Neighborhood Location Filter">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EC4899" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1012,11 +963,6 @@
         <button type="button" class="gps-mini-btn" id="header-gps-btn" title="Detect my current city/neighborhood">
           Near Me
         </button>
-      </div>
-
-      <div class="sync-status-pill" id="sync-status-pill" title="Real-time community sync status">
-        <span class="sync-dot" id="sync-dot"></span>
-        <span id="sync-status-text">Connecting...</span>
       </div>
     </div>
   </header>
@@ -1072,11 +1018,6 @@
 
           <div class="quick-nav-grid">
             <div class="quick-card">
-              <h3>About Our Mission</h3>
-              <p>Learn how neighbor-to-neighbor food sharing cuts waste and builds local solidarity.</p>
-              <button type="button" class="text-link-btn" data-nav="about">Read About Us &rarr;</button>
-            </div>
-            <div class="quick-card">
               <h3>Community Board</h3>
               <p>Filter food offers and neighbor requests by district, distance, and category.</p>
               <button type="button" class="text-link-btn" data-nav="board">Open Live Board &rarr;</button>
@@ -1090,69 +1031,7 @@
         </div>
       </section>
 
-      <!-- PAGE 2: ABOUT US -->
-      <section id="page-about" class="page-view" aria-label="About Us Page">
-        <div class="page-header">
-          <span class="page-tag">About Us</span>
-          <h2>Kindness Shared Around the Table</h2>
-          <p class="lead-text">
-            Share Food, Share Happiness was created to make sure good food nourishes nearby neighbors instead of going to waste.
-          </p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
-                <line x1="9" y1="9" x2="9.01" y2="9"></line>
-                <line x1="15" y1="9" x2="15.01" y2="9"></line>
-              </svg>
-            </div>
-            <h3>Joy Over Waste</h3>
-            <p>
-              Whether it is extra portions from a home-cooked dinner or fresh groceries before a trip, sharing locally turns surplus into genuine happiness.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-            </div>
-            <h3>Always Free &amp; Open</h3>
-            <p>
-              Unlike commercial discount apps or mystery bags, every meal shared here is 100% free and listed clearly so neighbors know what they receive.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-            </div>
-            <h3>Hyper-Local Matching</h3>
-            <p>
-              Matching donors and receivers within the same district keeps food fresh, reduces travel time, and strengthens neighborhood bonds.
-            </p>
-          </article>
-        </div>
-
-        <div class="cta-banner">
-          <h3>Ready to brighten someone's day?</h3>
-          <p>Post surplus food or browse what neighbors are sharing in your area right now.</p>
-          <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-            <button type="button" class="btn btn-primary" data-nav="donors">Share Food Now</button>
-            <button type="button" class="btn btn-outline" data-nav="board">Browse Community Board</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 3: FOR DONORS -->
+      <!-- PAGE 2: FOR DONORS -->
       <section id="page-donors" class="page-view" aria-label="For Donors Page">
         <div class="page-header">
           <span class="page-tag">For Donors</span>
@@ -1218,7 +1097,7 @@
         </div>
       </section>
 
-      <!-- PAGE 4: FOR RECEIVERS -->
+      <!-- PAGE 3: FOR RECEIVERS -->
       <section id="page-receivers" class="page-view" aria-label="For Receivers Page">
         <div class="page-header">
           <span class="page-tag">For Receivers</span>
@@ -1279,10 +1158,10 @@
         </div>
       </section>
 
-      <!-- PAGE 5: COMMUNITY BOARD -->
+      <!-- PAGE 4: COMMUNITY BOARD -->
       <section id="page-board" class="page-view" aria-label="Community Board Page">
         <div class="page-header">
-          <span class="page-tag">Live Community Board</span>
+          <span class="page-tag">Community Board</span>
           <h2>Local Food Offers &amp; Requests</h2>
           <p class="lead-text">
             Match with neighbors in your district and confirm a pickup reservation in seconds.
@@ -1338,7 +1217,7 @@
         <div id="board-grid" class="board-grid"></div>
       </section>
 
-      <!-- PAGE 6: HOW IT WORKS -->
+      <!-- PAGE 5: HOW IT WORKS -->
       <section id="page-how" class="page-view" aria-label="How It Works Page">
         <div class="page-header">
           <span class="page-tag">How It Works</span>
@@ -1376,7 +1255,7 @@
 
         <div class="cta-banner">
           <h3>Try It Out Now</h3>
-          <p>Jump straight to posting an item or exploring live neighbor listings.</p>
+          <p>Jump straight to posting an item or exploring neighbor listings.</p>
           <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
             <button type="button" class="btn btn-primary" data-nav="donors">I Have Food (Donor)</button>
             <button type="button" class="btn btn-outline" data-nav="receivers">I Need Food (Receiver)</button>
@@ -1472,13 +1351,12 @@
     <span id="toast-text"></span>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, addDoc, updateDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script>
+    const STORAGE_KEY = "share_food_share_happiness_posts_v1";
 
     const INITIAL_SAMPLE_POSTS = [
       {
+        id: "sample-1",
         type: "donor",
         title: "Homemade Chicken & Vegetable Soup",
         category: "Cooked Meals",
@@ -1493,6 +1371,7 @@
         createdAt: 1734280005000
       },
       {
+        id: "sample-2",
         type: "receiver",
         title: "Fresh Fruit & Milk for Young Kids",
         category: "Fresh Produce",
@@ -1507,6 +1386,7 @@
         createdAt: 1734280004000
       },
       {
+        id: "sample-3",
         type: "donor",
         title: "Freshly Baked Whole-Wheat Bread Loaves",
         category: "Baked Goods",
@@ -1521,6 +1401,7 @@
         createdAt: 1734280003000
       },
       {
+        id: "sample-4",
         type: "receiver",
         title: "Rice, Eggs & Cooking Oil for the Week",
         category: "Pantry Staples",
@@ -1535,6 +1416,7 @@
         createdAt: 1734280002000
       },
       {
+        id: "sample-5",
         type: "donor",
         title: "Organic Leafy Greens & Sweet Tomatoes",
         category: "Fresh Produce",
@@ -1550,12 +1432,30 @@
       }
     ];
 
-    let posts = [];
-    let currentUser = null;
-    let db = null;
-    let postsCollectionRef = null;
-    let hasSeededInitialData = false;
+    function loadPostsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (err) {
+        console.warn("Could not read localStorage:", err);
+      }
+      return INITIAL_SAMPLE_POSTS.slice();
+    }
 
+    function savePostsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      } catch (err) {
+        console.warn("Could not save to localStorage:", err);
+      }
+    }
+
+    let posts = loadPostsFromStorage();
     let activeArea = "";
     let activeRadius = "any";
     let userCoords = null;
@@ -1568,10 +1468,6 @@
     const navTriggers = document.querySelectorAll("[data-nav]");
     const navLinks = document.querySelectorAll(".nav-link");
     const pages = document.querySelectorAll(".page-view");
-
-    // Sync Status Elements
-    const syncDot = document.getElementById("sync-dot");
-    const syncStatusText = document.getElementById("sync-status-text");
 
     // Location Elements
     const headerAreaInput = document.getElementById("header-area-input");
@@ -1610,11 +1506,6 @@
     // Toast Elements
     const toastEl = document.getElementById("toast");
     const toastTextEl = document.getElementById("toast-text");
-
-    function setSyncStatus(state, label) {
-      syncDot.className = "sync-dot" + (state ? " " + state : "");
-      syncStatusText.textContent = label;
-    }
 
     function showToast(message) {
       toastTextEl.textContent = message;
@@ -1911,9 +1802,7 @@
         const emptyDiv = document.createElement("div");
         emptyDiv.className = "empty-state";
         emptyDiv.textContent =
-          posts.length === 0
-            ? "Loading community food board..."
-            : "No posts found in this area or radius. Try expanding the distance filter to 'Any Distance' or clearing the area filter!";
+          "No posts found in this area or radius. Try expanding the distance filter to 'Any Distance' or clearing the area filter!";
         boardGrid.appendChild(emptyDiv);
         return;
       }
@@ -2038,13 +1927,9 @@
       renderBoard();
     });
 
-    // Donor Form Submit -> Save to Cloud Firestore
-    donorForm.addEventListener("submit", async function (e) {
+    // Donor Form Submit
+    donorForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!currentUser || !postsCollectionRef) {
-        showToast("Connecting to live board, please try again in a moment.");
-        return;
-      }
 
       const title = document.getElementById("donor-title").value.trim();
       const category = document.getElementById("donor-category").value;
@@ -2055,54 +1940,39 @@
 
       if (!title || !qty || !district || !timeWindow) return;
 
-      const submitBtn = donorForm.querySelector('button[type="submit"]');
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Posting to Community Board...";
-
-      try {
-        const payload = {
-          type: "donor",
-          title: title,
-          category: category,
-          detail: qty + (notes ? " • " + notes : ""),
-          district: district,
-          distanceKm: 0.5,
-          window: timeWindow,
-          reserved: false,
-          reservedBy: "",
-          reservedSlot: "",
-          reservedMessage: "",
-          createdBy: currentUser.uid,
-          createdAt: Date.now()
-        };
-        if (userCoords) {
-          payload.lat = userCoords.lat;
-          payload.lng = userCoords.lng;
-        }
-
-        await addDoc(postsCollectionRef, payload);
-
-        donorForm.reset();
-        setArea(district, false);
-        setBoardFilter("all");
-        navigateToPage("board");
-        showToast("Saved & live in " + district + "! \"" + title + "\" is visible to neighbors.");
-      } catch (err) {
-        console.error("Error adding donor post:", err);
-        showToast("Could not publish post right now. Please check your connection.");
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Post Available Food to Community Board";
+      const payload = {
+        id: "post-" + Date.now(),
+        type: "donor",
+        title: title,
+        category: category,
+        detail: qty + (notes ? " • " + notes : ""),
+        district: district,
+        distanceKm: 0.5,
+        window: timeWindow,
+        reserved: false,
+        reservedBy: "",
+        reservedSlot: "",
+        reservedMessage: "",
+        createdAt: Date.now()
+      };
+      if (userCoords) {
+        payload.lat = userCoords.lat;
+        payload.lng = userCoords.lng;
       }
+
+      posts.unshift(payload);
+      savePostsToStorage();
+
+      donorForm.reset();
+      setArea(district, false);
+      setBoardFilter("all");
+      navigateToPage("board");
+      showToast("Posted in " + district + "! \"" + title + "\" is now on the Community Board.");
     });
 
-    // Receiver Form Submit -> Save to Cloud Firestore
-    receiverForm.addEventListener("submit", async function (e) {
+    // Receiver Form Submit
+    receiverForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!currentUser || !postsCollectionRef) {
-        showToast("Connecting to live board, please try again in a moment.");
-        return;
-      }
 
       const title = document.getElementById("receiver-title").value.trim();
       const category = document.getElementById("receiver-category").value;
@@ -2112,45 +1982,34 @@
 
       if (!title || !district || !timeWindow) return;
 
-      const submitBtn = receiverForm.querySelector('button[type="submit"]');
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Posting Food Request...";
-
-      try {
-        const payload = {
-          type: "receiver",
-          title: title,
-          category: category,
-          detail: note ? note : "Neighbor food support request",
-          district: district,
-          distanceKm: 0.6,
-          window: timeWindow,
-          reserved: false,
-          reservedBy: "",
-          reservedSlot: "",
-          reservedMessage: "",
-          createdBy: currentUser.uid,
-          createdAt: Date.now()
-        };
-        if (userCoords) {
-          payload.lat = userCoords.lat;
-          payload.lng = userCoords.lng;
-        }
-
-        await addDoc(postsCollectionRef, payload);
-
-        receiverForm.reset();
-        setArea(district, false);
-        setBoardFilter("all");
-        navigateToPage("board");
-        showToast("Request saved & live in " + district + "! Neighbors nearby can now offer help.");
-      } catch (err) {
-        console.error("Error adding receiver request:", err);
-        showToast("Could not publish request right now. Please check your connection.");
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Post Food Request to Community Board";
+      const payload = {
+        id: "post-" + Date.now(),
+        type: "receiver",
+        title: title,
+        category: category,
+        detail: note ? note : "Neighbor food support request",
+        district: district,
+        distanceKm: 0.6,
+        window: timeWindow,
+        reserved: false,
+        reservedBy: "",
+        reservedSlot: "",
+        reservedMessage: "",
+        createdAt: Date.now()
+      };
+      if (userCoords) {
+        payload.lat = userCoords.lat;
+        payload.lng = userCoords.lng;
       }
+
+      posts.unshift(payload);
+      savePostsToStorage();
+
+      receiverForm.reset();
+      setArea(district, false);
+      setBoardFilter("all");
+      navigateToPage("board");
+      showToast("Request posted in " + district + "! Neighbors nearby can now offer help.");
     });
 
     // Reservation Confirmation Modal
@@ -2194,9 +2053,9 @@
       }
     });
 
-    modalConfirmForm.addEventListener("submit", async function (e) {
+    modalConfirmForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!currentUser || !db || pendingPostId === null) return;
+      if (pendingPostId === null) return;
 
       const name = modalPersonInput.value.trim();
       const slot = modalPickupSlot.value;
@@ -2212,129 +2071,29 @@
         return;
       }
 
-      modalSubmitBtn.disabled = true;
-      const originalBtnLabel = modalSubmitBtn.textContent;
-      modalSubmitBtn.textContent = "Confirming...";
+      target.reserved = true;
+      target.reservedBy = name;
+      target.reservedSlot = slot;
+      target.reservedMessage = message;
+      target.reservedAt = Date.now();
 
-      try {
-        const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
-        const postDocRef = doc(db, "artifacts", appId, "public", "data", "food_posts", pendingPostId);
+      savePostsToStorage();
+      renderBoard();
 
-        await updateDoc(postDocRef, {
-          reserved: true,
-          reservedBy: name,
-          reservedSlot: slot,
-          reservedMessage: message,
-          reservedByUid: currentUser.uid,
-          reservedAt: Date.now()
-        });
-
-        if (target.type === "donor") {
-          showToast(
-            "Reservation confirmed for " + name + "! Pickup in " + target.district + " (" + slot + ")."
-          );
-        } else {
-          showToast(
-            "Support confirmed, " + name + "! Matched in " + target.district + " (" + slot + ")."
-          );
-        }
-
-        closeModal();
-      } catch (err) {
-        console.error("Error confirming reservation:", err);
-        showToast("Could not confirm reservation right now. Please try again.");
-      } finally {
-        modalSubmitBtn.disabled = false;
-        modalSubmitBtn.textContent = originalBtnLabel;
+      if (target.type === "donor") {
+        showToast(
+          "Reservation confirmed for " + name + "! Pickup in " + target.district + " (" + slot + ")."
+        );
+      } else {
+        showToast(
+          "Support confirmed, " + name + "! Matched in " + target.district + " (" + slot + ")."
+        );
       }
+
+      closeModal();
     });
 
-    async function seedInitialPostsIfEmpty() {
-      if (!currentUser || !postsCollectionRef || hasSeededInitialData) return;
-      hasSeededInitialData = true;
-      try {
-        for (const sample of INITIAL_SAMPLE_POSTS) {
-          await addDoc(postsCollectionRef, {
-            ...sample,
-            createdBy: currentUser.uid
-          });
-        }
-      } catch (err) {
-        console.error("Error seeding sample food posts:", err);
-      }
-    }
-
-    async function initCloudStorage() {
-      try {
-        if (typeof __firebase_config === "undefined") {
-          setSyncStatus("offline", "Offline Mode");
-          posts = INITIAL_SAMPLE_POSTS.map(function (item, idx) {
-            return { ...item, id: "local-" + idx };
-          });
-          renderBoard();
-          return;
-        }
-
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        db = getFirestore(app);
-
-        // Authenticate FIRST before attaching any Firestore listeners or writes
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        onAuthStateChanged(auth, function (user) {
-          if (!user) return;
-          currentUser = user;
-          postsCollectionRef = collection(db, "artifacts", appId, "public", "data", "food_posts");
-
-          onSnapshot(
-            postsCollectionRef,
-            function (snapshot) {
-              setSyncStatus("online", "Live Sync");
-
-              if (snapshot.empty && !hasSeededInitialData) {
-                seedInitialPostsIfEmpty();
-                return;
-              }
-
-              const livePosts = [];
-              snapshot.forEach(function (docSnap) {
-                livePosts.push({
-                  id: docSnap.id,
-                  ...docSnap.data()
-                });
-              });
-
-              // Sort newest first in JS memory
-              livePosts.sort(function (a, b) {
-                return (b.createdAt || 0) - (a.createdAt || 0);
-              });
-
-              posts = livePosts;
-              renderBoard();
-            },
-            function (error) {
-              console.error("Firestore real-time listener error:", error);
-              setSyncStatus("offline", "Sync Error");
-              showToast("Connection issue with live board.");
-            }
-          );
-        });
-      } catch (err) {
-        console.error("Initialization error:", err);
-        setSyncStatus("offline", "Offline Mode");
-      }
-    }
-
-    // Initial board render and start cloud sync
     renderBoard();
-    initCloudStorage();
   </script>
 </body>
 </html>
